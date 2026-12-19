@@ -16,3 +16,9 @@ _scratch_probes/
 
 # esbuild output
 /electron-main.bundle.cjs
+
+# docs/ is the GitHub Pages publish directory — its built JS MUST be
+# committed. The blanket `dist/` rule above silently swallowed it and
+# would have shipped a page with zero scripts.
+!docs/
+!docs/**
