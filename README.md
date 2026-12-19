@@ -32,6 +32,24 @@ switchable `onMatched` / `onNotMatched` action.
 
 ---
 
+## 📊 Results — and the controls that make them believable
+
+| Measured | Control that backs it |
+|---|---|
+| **38.9% → 94.4%** on a **byte-identical** classifier, 224-d → 26-d | **Shuffled labels must collapse to chance — 31.1% vs 33.3%.** Without this, a head that memorised noise would score the same |
+| **0.713 vs 0.414** — rotation moves the embedding further than class does | Explains *why* v1 fails: within-class variation exceeds between-class separation, so the ceiling precedes training |
+| **1.27 → 26.24** separation, from one global offset instead of per-band | Per-band mean subtraction is a *textbook default*; measured, not assumed, to be harmful here |
+| **1.40 vs 2.26** — classifier-head exports vs true features | "Pretrained" is underspecified; the exact tensor is recorded with the model |
+| Models are **~1 KB** | Inference always uses the extractor **recorded in the model**, never the current dropdown — mismatched spaces would give confident nonsense |
+
+**A bug the controls caught:** shapes sized by equal *radius* let a circle
+cover πr² and a triangle ~1.3r², so **mean brightness alone identified the
+class**. The model was reading a leak, not learning shape. Shapes are now
+sized for equal filled area.
+
+Accuracy also **swings 88.9–97.2% purely with sample size**, so the suite
+asserts a band, never a point.
+
 No server, no upload, no API key. Training and inference both run locally.
 
 Two pages:

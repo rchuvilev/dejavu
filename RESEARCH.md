@@ -30,6 +30,24 @@ publishable-looking but false number.
 
 ---
 
+## 0. Results and controls at a glance
+
+| Result | Control |
+|---|---|
+| **38.9% → 94.4%**, 224-d → 26-d, byte-identical classifier | **Shuffled labels collapse to chance: 31.1% vs 33.3%** |
+| Rotation gap **0.713** > between-class **0.414** under v1 | Explains the failure mechanistically rather than asserting it |
+| Audio separation **1.27 → 26.24** | One global offset replacing a textbook per-band default |
+| Features **2.26** vs classifier-head exports **1.40** | The exact extracted tensor is recorded with the model |
+| Models **~1 KB** | Inference uses the extractor recorded *in the model*, never the current selection |
+
+**The control earned its keep:** equal-radius shapes let a circle cover
+πr² and a triangle ~1.3r², so mean brightness alone identified the class.
+A property test asserting *brightness must not predict the class* caught
+it. Accuracy also swings **88.9–97.2%** with sample size alone, so the
+suite asserts a band, never a point.
+
+---
+
 ## 1. The core result
 
 | representation | dim | inference | separation | test acc |
