@@ -1,12 +1,38 @@
-# AI Déjà Vu
+<div align="center">
 
-Train an image classifier **in the browser**, persist it to **IndexedDB**, then run
-live inference where every prediction fires a switchable `onMatched` /
-`onNotMatched` action — `console.log`, webhook, both, or off.
+# 👁 AI Déjà Vu
+
+**Train a classifier in your browser. ~1 KB models. Nothing leaves the device.**
+
+Teach it from your camera, microphone or files, persist the model to
+IndexedDB, then run live inference where every prediction fires a
+switchable `onMatched` / `onNotMatched` action.
+
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-rchuvilev.github.io/dejavu-2ea44f?style=for-the-badge)](https://rchuvilev.github.io/dejavu/)
+[![Studio](https://img.shields.io/badge/🎛_Studio-train_your_own-6c7af7?style=for-the-badge)](https://rchuvilev.github.io/dejavu/studio.html)
+
+[![Repository](https://img.shields.io/badge/Source-GitHub-181717?style=flat-square&logo=github)](https://github.com/rchuvilev/dejavu)
+[![Research](https://img.shields.io/badge/Paper-arXiv_(pending)-b31b1b?style=flat-square&logo=arxiv)](#research)
+[![Model size](https://img.shields.io/badge/trained_model-~1_KB-blue?style=flat-square)]()
+[![Privacy](https://img.shields.io/badge/uploads-none-2ea44f?style=flat-square)]()
+
+`image` · `audio` · `IndexedDB` · `webhooks` · `offline`
+
+</div>
+
+---
+
+> **🔗 Links**
+> | | |
+> |---|---|
+> | **Live app** | https://rchuvilev.github.io/dejavu/ |
+> | **Studio** | https://rchuvilev.github.io/dejavu/studio.html |
+> | **Repository** | https://github.com/rchuvilev/dejavu |
+> | **Research paper** | *arXiv preprint — in preparation* |
+
+---
 
 No server, no upload, no API key. Training and inference both run locally.
-
-**Live:** https://rchuvilev.github.io/dejavu/ · **Studio:** https://rchuvilev.github.io/dejavu/studio.html
 
 Two pages:
 - **`/`** — the built-in shapes demo, showing why representation beats classifier.
@@ -60,6 +86,26 @@ Rotating the *same square* moves its v1 embedding **further** than changing the
 shape does. Within-class variation exceeds between-class separation, so no amount
 of training can succeed. v2 measures gradient orientation *relative to the shape's
 centroid*, adds radial ring occupancy and pose-free scalars (compactness, extent).
+
+## Research
+
+The shapes demo is not decoration — it is a controlled experiment, and the
+result is the reason this project exists:
+
+> **Representation beats classifier.** v2 has **8.6× fewer** dimensions
+> than v1 and scores **~56 points higher**. The classifier is
+> byte-identical between the two.
+
+v1 is a *deliberately broken control*: rotating the same square moves its
+embedding further (0.713) than changing the shape does (0.414), so
+within-class variation exceeds between-class separation and no amount of
+training can rescue it. That is a falsifiable claim about feature design,
+demonstrated in a browser tab in under a second.
+
+Open research questions — capacity-vs-representation trade-off curves,
+hand-crafted features against a frozen DINOv2 backbone under a fixed
+compute budget, and the few-shot regime where ~1 KB models matter — are in
+[`RESEARCH.md`](RESEARCH.md). *arXiv preprint in preparation.*
 
 ## Studio: your own examples
 
