@@ -6,7 +6,7 @@ live inference where every prediction fires a switchable `onMatched` /
 
 No server, no upload, no API key. Training and inference both run locally.
 
-**Live:** https://hexstack.app/ai-dejavu/ · **Studio:** https://hexstack.app/ai-dejavu/studio
+**Live:** https://rchuvilev.github.io/dejavu/ · **Studio:** https://rchuvilev.github.io/dejavu/studio.html
 
 Two pages:
 - **`/`** — the built-in shapes demo, showing why representation beats classifier.
