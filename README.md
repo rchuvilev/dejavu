@@ -32,6 +32,16 @@ switchable `onMatched` / `onNotMatched` action.
 
 ---
 
+<div align="center">
+
+<img src="docs/media/screenshot.jpg" alt="AI Deja Vu: 94.4% test accuracy, confusion matrix, and six integrity checks including shuffled-label collapse" width="100%">
+
+<sub>A real run — 94.4% test accuracy, and all six integrity checks, including <b>shuffled labels collapsing to chance</b></sub>
+
+</div>
+
+---
+
 ## 📊 Results — and the controls that make them believable
 
 | Measured | Control that backs it |
